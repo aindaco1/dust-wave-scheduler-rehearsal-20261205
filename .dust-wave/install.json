@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "native": true,
+  "product": "scheduler",
+  "version": "1.0.9",
+  "source": "77366ab3dc91f0ea99d48e308d74b714aeba684d",
+  "baseline": "e0ae550fa047668e5849f2bcd836fd48ebcd426b",
+  "settings": {
+    "product": "scheduler",
+    "name": "Dust Wave Installer rehearsal",
+    "owner": "aindaco1",
+    "repo": "dust-wave-scheduler-rehearsal-20261205",
+    "siteUrl": "https://dw-scheduler-check-1205.jogo.workers.dev",
+    "workerUrl": "https://dw-scheduler-check-1205.jogo.workers.dev",
+    "workerName": "dw-scheduler-check-1205",
+    "timezone": "America/Denver"
+  }
+}

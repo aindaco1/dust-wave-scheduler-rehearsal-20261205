@@ -1,0 +1,61 @@
+{
+  "name": "@dustwave/scheduler",
+  "version": "1.0.9",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm run build && wrangler dev",
+    "build": "node scripts/build.mjs",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web/tsconfig.json",
+    "test": "vitest run",
+    "check:pin": "node --test scripts/platform-pin.test.mjs",
+    "check": "npm run check:pin && npm run types && npm run typecheck && npm test && npm run build",
+    "deploy": "npm run check && wrangler deploy",
+    "setup": "node scripts/setup.mjs",
+    "clean": "node scripts/clean.mjs"
+  },
+  "dependencies": {
+    "@dustwave/admin-shell": "file:shared/dust-wave-platform/packages/admin-shell",
+    "@dustwave/media-core": "file:shared/dust-wave-platform/packages/media-core",
+    "@dustwave/site-shell": "file:shared/dust-wave-platform/packages/site-shell",
+    "@dustwave/worker-core": "file:shared/dust-wave-platform/packages/worker-core",
+    "@js-temporal/polyfill": "0.5.1",
+    "ical.js": "2.2.1",
+    "sax": "1.6.1",
+    "tsdav": "2.5.1",
+    "xml-js": "1.6.11",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "@dustwave/test-core": "file:shared/dust-wave-platform/packages/test-core",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.6",
+    "@types/sax": "1.2.7",
+    "acorn": "8.19.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "jsonc-parser": "3.3.1",
+    "prettier": "3.10.1",
+    "sass": "1.108.2",
+    "sharp": "0.35.5",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12",
+    "wrangler": "4.166.0"
+  },
+  "overrides": {
+    "sharp": "$sharp",
+    "workerd": "1.20260908.1",
+    "miniflare": {
+      "undici": "7.30.1"
+    },
+    "@cloudflare/vitest-pool-workers": {
+      "zod": "$zod"
+    }
+  }
+}

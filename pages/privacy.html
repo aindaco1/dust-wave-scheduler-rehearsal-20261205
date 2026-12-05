@@ -1,0 +1,72 @@
+---
+layout: app
+title: Privacy
+description: How Scheduler uses information to arrange and manage your meeting.
+lang: en
+app: privacy
+permalink: /privacy/
+---
+
+<article class="privacy-page">
+  <header>
+    <p class="eyebrow">About your information</p>
+    <h1>A meeting, with privacy in mind.</h1>
+    <p class="intro">
+      When you book a meeting, Scheduler uses the information you share to
+      arrange it and handle any changes.
+    </p>
+  </header>
+  <section>
+    <h2>What your booking includes</h2>
+    <p>
+      To arrange and manage your meeting, Scheduler uses your name, email
+      address and any topic you choose to share, along with the meeting type,
+      location, time, time zone and language. Booking records stay in the
+      private scheduler and aren't automatically deleted.
+    </p>
+  </section>
+  <section>
+    <h2>The services involved</h2>
+    <p>
+      <a href="{{ site.data.services.google_calendar }}">Google Calendar</a>
+      gets the meeting and guest details so it can create the event and send
+      your invitation. For video meetings,
+      <a href="{{ site.data.services.google_meet }}">Google Meet</a> or
+      <a href="{{ site.data.services.zoom }}">Zoom</a> provides the link,
+      depending on the service selected.
+      <a href="{{ site.data.services.resend }}">Resend</a> sends confirmations
+      and reminders.
+      <a href="{{ site.data.services.cloudflare }}">Cloudflare</a> hosts
+      Scheduler and helps keep it secure, including
+      <a href="{{ site.data.services.turnstile }}">Turnstile</a> to protect
+      against spam.
+    </p>
+  </section>
+  <section>
+    <h2>Availability stays private</h2>
+    <p>
+      Scheduler checks the organizer’s selected
+      <a href="{{ site.data.services.google_calendar }}">Google</a> and
+      <a href="{{ site.data.services.icloud }}">iCloud</a> calendars for
+      conflicts. You’ll see the times you can book, but not the details of
+      events already on those calendars.
+    </p>
+  </section>
+  <section>
+    <h2>Your private booking link</h2>
+    <p>
+      Your private booking link lets you view your meeting and make changes
+      before the deadline. Keep it to yourself: anyone with the link can manage
+      your booking. Scheduler doesn't save guest details or management links in
+      browser storage. It does save your appearance preference in this browser.
+    </p>
+  </section>
+  <section>
+    <h2>No marketing signup</h2>
+    <p>
+      Booking a meeting won’t add you to a mailing list. Your email is used for
+      the invitation, messages about your booking and reminders.
+    </p>
+  </section>
+  <a class="button" href="/{{ site.data.deployment.slug }}">Back to booking</a>
+</article>

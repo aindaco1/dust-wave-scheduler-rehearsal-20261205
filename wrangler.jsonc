@@ -1,0 +1,49 @@
+{
+  "name": "dw-scheduler-check-1205",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-09-09",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SCHEDULER",
+        "class_name": "Scheduler"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Scheduler"
+      ]
+    }
+  ],
+  "vars": {
+    "PUBLIC_ORIGIN": "https://dw-scheduler-check-1205.jogo.workers.dev",
+    "OWNER_SLUG": "book",
+    "OWNER_NAME": "Dust Wave Installer rehearsal",
+    "OWNER_TIMEZONE": "America/Denver",
+    "BRAND_NAME": "Dust Wave Installer rehearsal",
+    "TURNSTILE_SITE_KEY": ""
+  },
+  "secrets": {
+    "required": [
+      "SESSION_SECRET",
+      "ENCRYPTION_KEY",
+      "ADMIN_EMAIL",
+      "RESEND_API_KEY",
+      "EMAIL_FROM",
+      "TURNSTILE_SECRET_KEY"
+    ]
+  }
+}

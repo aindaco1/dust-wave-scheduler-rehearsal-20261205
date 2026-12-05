@@ -1,0 +1,74 @@
+---
+layout: app
+title: Privacidad
+description: Cómo usa Scheduler la información para organizar y administrar tu reunión.
+lang: es
+app: privacy
+permalink: /es/privacy/
+---
+
+<article class="privacy-page">
+  <header>
+    <p class="eyebrow">Acerca de tu información</p>
+    <h1>Una reunión con tu privacidad en mente.</h1>
+    <p class="intro">
+      Cuando reservas una reunión, Scheduler usa los datos que compartes para
+      organizarla y gestionar cualquier cambio.
+    </p>
+  </header>
+  <section>
+    <h2>Qué incluye tu reserva</h2>
+    <p>
+      Scheduler usa tu nombre, correo electrónico y el tema que decidas
+      compartir, junto con el tipo de reunión, lugar, fecha, hora, zona horaria
+      e idioma, para crear y gestionar tu reserva. Los registros quedan en el
+      sistema privado de reservas. No se borran automáticamente.
+    </p>
+  </section>
+  <section>
+    <h2>Los servicios que intervienen</h2>
+    <p>
+      <a href="{{ site.data.services.google_calendar }}">Google Calendar</a>
+      recibe los datos de la reunión y del invitado para crear el evento y
+      enviarte la invitación. Si la reunión es por video,
+      <a href="{{ site.data.services.google_meet }}">Google Meet</a> o
+      <a href="{{ site.data.services.zoom }}">Zoom</a> proporciona el enlace,
+      según el servicio elegido.
+      <a href="{{ site.data.services.resend }}">Resend</a> envía las
+      confirmaciones y los recordatorios.
+      <a href="{{ site.data.services.cloudflare }}">Cloudflare</a> aloja
+      Scheduler y ayuda a protegerlo, con
+      <a href="{{ site.data.services.turnstile }}">Turnstile</a> para frenar el
+      spam.
+    </p>
+  </section>
+  <section>
+    <h2>La disponibilidad es privada</h2>
+    <p>
+      Scheduler consulta los calendarios de
+      <a href="{{ site.data.services.google_calendar }}">Google</a> e
+      <a href="{{ site.data.services.icloud }}">iCloud</a> seleccionados por la
+      persona organizadora para comprobar si hay cruces de horario. Quien
+      reserva solo ve los horarios disponibles, no los detalles de los eventos
+      que ya están en esos calendarios.
+    </p>
+  </section>
+  <section>
+    <h2>Tu enlace privado de reserva</h2>
+    <p>
+      Tu enlace privado te permite consultar la reserva y hacer cambios antes de
+      que venza el plazo. No lo compartas: cualquiera que tenga el enlace puede
+      gestionar tu reserva. Scheduler no guarda los datos del invitado ni los
+      enlaces de administración en el almacenamiento del navegador. Sí guarda tu
+      preferencia de apariencia en este navegador.
+    </p>
+  </section>
+  <section>
+    <h2>Sin suscripción publicitaria</h2>
+    <p>
+      Reservar una reunión no te añade a una lista de correo. Tu correo se usa
+      para la invitación, los mensajes sobre tu reserva y los recordatorios.
+    </p>
+  </section>
+  <a class="button" href="/es/{{ site.data.deployment.slug }}">Volver a las reservas</a>
+</article>

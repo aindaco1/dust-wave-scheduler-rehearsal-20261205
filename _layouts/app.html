@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="{% if page.description %}{{ page.description | escape }}{% else %}{% if page.lang == 'es' %}Reserva una reunión con {{ site.data.deployment.name | escape }}.{% else %}Book a meeting with {{ site.data.deployment.name | escape }}.{% endif %}{% endif %}"
+    />
+    {% if page.app != 'booking' and page.app != 'privacy' %}
+    <meta name="robots" content="noindex, nofollow" />
+    {% endif %}
+    {% if page.app == 'booking' or page.app == 'privacy' %}
+    {% assign public_path = page.url %}
+    {% if page.app == 'booking' %}{% capture en_path %}/{{ site.data.deployment.slug }}{% endcapture %}{% else %}{% assign en_path = '/privacy/' %}{% endif %}
+    <link rel="canonical" href="{{ public_path | absolute_url }}" />
+    <link rel="alternate" hreflang="en" href="{{ en_path | absolute_url }}" />
+    <link rel="alternate" hreflang="es" href="{{ en_path | prepend: '/es' | absolute_url }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ en_path | absolute_url }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ page.title | escape }} · Scheduler" />
+    <meta property="og:url" content="{{ public_path | absolute_url }}" />
+    <meta property="og:site_name" content="{{ site.data.deployment.brand | escape }}" />
+    <meta property="og:locale" content="{% if page.lang == 'es' %}es_ES{% else %}en_US{% endif %}" />
+    <meta name="twitter:card" content="summary" />
+    {% endif %}
+    <title>{{ page.title | escape }} · Scheduler</title>
+    <link rel="icon" href="/assets/icon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/social/apple-touch-icon-v1.png" sizes="180x180" />
+    <link rel="stylesheet" href="{{ site.data.build.css }}" />
+    <script type="module" src="{{ site.data.build[page.app] }}"></script>
+  </head>
+  <body data-app="{{ page.app }}" data-booking-path="{% if page.lang == 'es' %}/es{% endif %}/{{ site.data.deployment.slug }}">
+    <a class="skip-link" href="#main"
+      >{% if page.lang == 'es' %}Saltar al contenido{% else %}Skip to content{%
+      endif %}</a
+    >
+    <header class="site-header wrap">
+      <a
+        class="wordmark"
+        href="{% if page.lang == 'es' %}/es{% endif %}/{{ site.data.deployment.slug }}"
+        >{% include wordmark.html %}</a>
+      <template id="default-wordmark">{% include wordmark.html %}</template>
+      <nav
+        class="site-tools"
+        aria-label="{% if page.lang == 'es' %}Preferencias{% else %}Preferences{% endif %}"
+      >
+        <a
+          id="language-link"
+          lang="{% if page.lang == 'es' %}en{% else %}es{% endif %}"
+          hreflang="{% if page.lang == 'es' %}en{% else %}es{% endif %}"
+          href="{% if page.lang != 'es' %}/es{% endif %}{% if page.app == 'booking' %}/{{ site.data.deployment.slug }}{% else %}/{{ page.app }}/{% endif %}"
+          >{% if page.lang == 'es' %}English{% else %}Español{% endif %}</a
+        >
+        <label class="theme-control"
+          ><span class="sr-only"
+            >{% if page.lang == 'es' %}Apariencia{% else %}Appearance{% endif
+            %}</span
+          ><select id="appearance">
+            <option value="system">
+              {% if page.lang == 'es' %}Sistema{% else %}System{% endif %}
+            </option>
+            <option value="light">
+              {% if page.lang == 'es' %}Claro{% else %}Light{% endif %}
+            </option>
+            <option value="dark">
+              {% if page.lang == 'es' %}Oscuro{% else %}Dark{% endif %}
+            </option>
+          </select></label
+        >
+      </nav>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      {{ content }} {% if page.app == 'privacy' %}
+      <div id="app" hidden></div>
+      {% else %}
+      <div id="app" aria-busy="true">
+        <div class="loading-state" role="status">
+          <span class="loading-dot" aria-hidden="true"></span>{% if page.lang ==
+          'es' %}Preparando tu espacio…{% else %}Getting things ready…{% endif
+          %}
+        </div>
+      </div>
+      <noscript
+        ><div class="notice">
+          {% if page.app == 'booking' %}<h1>{{ page.title | escape }}</h1>{% endif %}
+          {% if page.lang == 'es' %}Activa JavaScript para consultar los
+          horarios y reservar.{% else %}Please enable JavaScript to view
+          available times and book a meeting.{% endif %}
+        </div></noscript
+      >
+      {% endif %}
+    </main>
+    <footer class="site-footer wrap">
+      <span>SCHEDULER</span>
+      <nav
+        class="cluster"
+        aria-label="{% if page.lang == 'es' %}Enlaces del sitio{% else %}Site links{% endif %}"
+      >
+        <a href="{% if page.lang == 'es' %}/es{% endif %}/privacy/"
+          >{% if page.lang == 'es' %}Privacidad{% else %}Privacy{% endif %}</a
+        >
+        <a href="{% if page.lang == 'es' %}/es{% endif %}/admin/"
+          >{% if page.lang == 'es' %}Administrar{% else %}Manage schedule{%
+          endif %}</a
+        >
+      </nav>
+    </footer>
+  </body>
+</html>
